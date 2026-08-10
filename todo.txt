@@ -1,0 +1,18 @@
+- Edit sudoers
+  first verify path: 
+  $ which timedatectl
+
+  $ sudo visudo
+    pi ALL=(ALL) NOPASSWD: /usr/bin/timedatectl
+  Press Ctrl + O to write the changes.
+  Press Enter to confirm the filename.
+  Press Ctrl + X to exit the editor.
+
+- Run app script as sudo to unable system time settings changes
+
+
+-----------
+Command to create ui from ui file:
+pyside6-uic ui/mainwin.ui -o ui.py
+Compile static resources into py file:
+pyside6-rcc ui/resources.qrc -o resources_rc.py
