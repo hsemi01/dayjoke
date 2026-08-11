@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'mainwin.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.10.2
+## Created by: Qt User Interface Compiler version 6.10.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -16,15 +16,16 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QDateTimeEdit, QFrame, QHBoxLayout,
-    QLabel, QMainWindow, QPushButton, QSizePolicy,
-    QSpacerItem, QStackedWidget, QVBoxLayout, QWidget)
+    QLabel, QMainWindow, QPushButton, QScrollArea,
+    QSizePolicy, QSpacerItem, QStackedWidget, QVBoxLayout,
+    QWidget)
 import resources_rc
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(816, 686)
+        MainWindow.resize(800, 600)
         MainWindow.setAutoFillBackground(False)
         MainWindow.setStyleSheet(u"QMainWindow {\n"
 "    background-color: white;\n"
@@ -47,14 +48,14 @@ class Ui_MainWindow(object):
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
         self.dateTimeFrame = QFrame(self.startFrame)
         self.dateTimeFrame.setObjectName(u"dateTimeFrame")
-        self.dateTimeFrame.setMinimumSize(QSize(30, 40))
+        self.dateTimeFrame.setMinimumSize(QSize(30, 60))
         self.dateTimeFrame.setFrameShape(QFrame.Shape.StyledPanel)
         self.dateTimeFrame.setFrameShadow(QFrame.Shadow.Raised)
         self.horizontalLayout = QHBoxLayout(self.dateTimeFrame)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.label = QLabel(self.dateTimeFrame)
         self.label.setObjectName(u"label")
-        self.label.setMinimumSize(QSize(55, 60))
+        self.label.setMinimumSize(QSize(20, 30))
         self.label.setMaximumSize(QSize(55, 60))
         self.label.setPixmap(QPixmap(u":/img/img/3k-logo.png"))
         self.label.setScaledContents(True)
@@ -72,21 +73,7 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout.addWidget(self.dateTimeLabel)
 
-
-        self.verticalLayout_5.addWidget(self.dateTimeFrame)
-
-        self.setTimeFrame = QFrame(self.startFrame)
-        self.setTimeFrame.setObjectName(u"setTimeFrame")
-        self.setTimeFrame.setMinimumSize(QSize(0, 50))
-        self.setTimeFrame.setFrameShape(QFrame.Shape.StyledPanel)
-        self.setTimeFrame.setFrameShadow(QFrame.Shadow.Raised)
-        self.horizontalLayout_3 = QHBoxLayout(self.setTimeFrame)
-        self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
-        self.setTimeFrameSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-
-        self.horizontalLayout_3.addItem(self.setTimeFrameSpacer)
-
-        self.showTimeSettingsBtn = QPushButton(self.setTimeFrame)
+        self.showTimeSettingsBtn = QPushButton(self.dateTimeFrame)
         self.showTimeSettingsBtn.setObjectName(u"showTimeSettingsBtn")
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
@@ -99,20 +86,24 @@ class Ui_MainWindow(object):
         self.showTimeSettingsBtn.setCheckable(False)
         self.showTimeSettingsBtn.setFlat(False)
 
-        self.horizontalLayout_3.addWidget(self.showTimeSettingsBtn)
+        self.horizontalLayout.addWidget(self.showTimeSettingsBtn)
 
-        self.dateTimeEdit = QDateTimeEdit(self.setTimeFrame)
+        self.dateTimeEdit = QDateTimeEdit(self.dateTimeFrame)
         self.dateTimeEdit.setObjectName(u"dateTimeEdit")
+        self.dateTimeEdit.setMinimumSize(QSize(150, 45))
+        font1 = QFont()
+        font1.setPointSize(16)
+        self.dateTimeEdit.setFont(font1)
         self.dateTimeEdit.setDate(QDate(2026, 1, 1))
         self.dateTimeEdit.setMinimumDateTime(QDateTime(QDate(2026, 1, 1), QTime(0, 0, 54)))
         self.dateTimeEdit.setMaximumDate(QDate(9999, 12, 30))
         self.dateTimeEdit.setMinimumDate(QDate(2026, 1, 1))
         self.dateTimeEdit.setMinimumTime(QTime(0, 0, 54))
-        self.dateTimeEdit.setCalendarPopup(True)
+        self.dateTimeEdit.setCalendarPopup(False)
 
-        self.horizontalLayout_3.addWidget(self.dateTimeEdit)
+        self.horizontalLayout.addWidget(self.dateTimeEdit)
 
-        self.okBtn = QPushButton(self.setTimeFrame)
+        self.okBtn = QPushButton(self.dateTimeFrame)
         self.okBtn.setObjectName(u"okBtn")
         sizePolicy.setHeightForWidth(self.okBtn.sizePolicy().hasHeightForWidth())
         self.okBtn.setSizePolicy(sizePolicy)
@@ -122,9 +113,9 @@ class Ui_MainWindow(object):
         self.okBtn.setCheckable(False)
         self.okBtn.setFlat(False)
 
-        self.horizontalLayout_3.addWidget(self.okBtn)
+        self.horizontalLayout.addWidget(self.okBtn)
 
-        self.cancelBtn = QPushButton(self.setTimeFrame)
+        self.cancelBtn = QPushButton(self.dateTimeFrame)
         self.cancelBtn.setObjectName(u"cancelBtn")
         sizePolicy.setHeightForWidth(self.cancelBtn.sizePolicy().hasHeightForWidth())
         self.cancelBtn.setSizePolicy(sizePolicy)
@@ -134,10 +125,10 @@ class Ui_MainWindow(object):
         self.cancelBtn.setCheckable(False)
         self.cancelBtn.setFlat(False)
 
-        self.horizontalLayout_3.addWidget(self.cancelBtn)
+        self.horizontalLayout.addWidget(self.cancelBtn)
 
 
-        self.verticalLayout_5.addWidget(self.setTimeFrame)
+        self.verticalLayout_5.addWidget(self.dateTimeFrame)
 
         self.startFrameSpacer1 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -148,8 +139,8 @@ class Ui_MainWindow(object):
         self.jokeFrame.setMinimumSize(QSize(0, 300))
         self.jokeFrame.setFrameShape(QFrame.Shape.StyledPanel)
         self.jokeFrame.setFrameShadow(QFrame.Shadow.Raised)
-        self.horizontalLayout_4 = QHBoxLayout(self.jokeFrame)
-        self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
+        self.horizontalLayout_3 = QHBoxLayout(self.jokeFrame)
+        self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
         self.jokeImageFrame = QFrame(self.jokeFrame)
         self.jokeImageFrame.setObjectName(u"jokeImageFrame")
         self.jokeImageFrame.setMaximumSize(QSize(130, 16777215))
@@ -164,9 +155,9 @@ class Ui_MainWindow(object):
         self.jokeIcon = QLabel(self.jokeImageFrame)
         self.jokeIcon.setObjectName(u"jokeIcon")
         self.jokeIcon.setMaximumSize(QSize(16777215, 100))
-        font1 = QFont()
-        font1.setPointSize(100)
-        self.jokeIcon.setFont(font1)
+        font2 = QFont()
+        font2.setPointSize(60)
+        self.jokeIcon.setFont(font2)
         self.jokeIcon.setScaledContents(True)
         self.jokeIcon.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -177,17 +168,27 @@ class Ui_MainWindow(object):
         self.verticalLayout.addItem(self.imageSpacer2)
 
 
-        self.horizontalLayout_4.addWidget(self.jokeImageFrame)
+        self.horizontalLayout_3.addWidget(self.jokeImageFrame)
 
-        self.jokeLabel = QLabel(self.jokeFrame)
+        self.scrollArea = QScrollArea(self.jokeFrame)
+        self.scrollArea.setObjectName(u"scrollArea")
+        self.scrollArea.setWidgetResizable(True)
+        self.scrollAreaWidgetContents = QWidget()
+        self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 584, 274))
+        self.verticalLayout_3 = QVBoxLayout(self.scrollAreaWidgetContents)
+        self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.jokeLabel = QLabel(self.scrollAreaWidgetContents)
         self.jokeLabel.setObjectName(u"jokeLabel")
-        font2 = QFont()
-        font2.setPointSize(20)
-        self.jokeLabel.setFont(font2)
+        self.jokeLabel.setFont(font1)
         self.jokeLabel.setTextFormat(Qt.TextFormat.RichText)
         self.jokeLabel.setWordWrap(True)
 
-        self.horizontalLayout_4.addWidget(self.jokeLabel)
+        self.verticalLayout_3.addWidget(self.jokeLabel)
+
+        self.scrollArea.setWidget(self.scrollAreaWidgetContents)
+
+        self.horizontalLayout_3.addWidget(self.scrollArea)
 
 
         self.verticalLayout_5.addWidget(self.jokeFrame)
@@ -211,7 +212,7 @@ class Ui_MainWindow(object):
         self.nextBtn.setObjectName(u"nextBtn")
         sizePolicy.setHeightForWidth(self.nextBtn.sizePolicy().hasHeightForWidth())
         self.nextBtn.setSizePolicy(sizePolicy)
-        self.nextBtn.setMinimumSize(QSize(90, 50))
+        self.nextBtn.setMinimumSize(QSize(90, 35))
         self.nextBtn.setMaximumSize(QSize(90, 70))
         self.nextBtn.setStyleSheet(u"")
         self.nextBtn.setCheckable(False)
@@ -248,7 +249,7 @@ class Ui_MainWindow(object):
         self.label.setText("")
         self.dateTimeLabel.setText(QCoreApplication.translate("MainWindow", u"Date and Time", None))
         self.showTimeSettingsBtn.setText(QCoreApplication.translate("MainWindow", u"\U0001f570\U0000fe0f Set time", None))
-        self.dateTimeEdit.setDisplayFormat(QCoreApplication.translate("MainWindow", u"yyyy-MM-dd HH:mm", None))
+        self.dateTimeEdit.setDisplayFormat(QCoreApplication.translate("MainWindow", u"dd-MM-yyyy HH:mm", None))
         self.okBtn.setText(QCoreApplication.translate("MainWindow", u"\u2611\ufe0f OK", None))
         self.cancelBtn.setText(QCoreApplication.translate("MainWindow", u"\u274c Cancel", None))
         self.jokeIcon.setText(QCoreApplication.translate("MainWindow", u"\U0001f923", None))

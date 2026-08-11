@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>816</width>
-    <height>686</height>
+    <width>800</width>
+    <height>600</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -44,7 +44,7 @@
              <property name="minimumSize">
               <size>
                <width>30</width>
-               <height>40</height>
+               <height>60</height>
               </size>
              </property>
              <property name="frameShape">
@@ -58,8 +58,8 @@
                <widget class="QLabel" name="label">
                 <property name="minimumSize">
                  <size>
-                  <width>55</width>
-                  <height>60</height>
+                  <width>20</width>
+                  <height>30</height>
                  </size>
                 </property>
                 <property name="maximumSize">
@@ -98,37 +98,6 @@
                 </property>
                </widget>
               </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QFrame" name="setTimeFrame">
-             <property name="minimumSize">
-              <size>
-               <width>0</width>
-               <height>50</height>
-              </size>
-             </property>
-             <property name="frameShape">
-              <enum>QFrame::Shape::StyledPanel</enum>
-             </property>
-             <property name="frameShadow">
-              <enum>QFrame::Shadow::Raised</enum>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_3">
-              <item>
-               <spacer name="setTimeFrameSpacer">
-                <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>40</width>
-                  <height>20</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
               <item>
                <widget class="QPushButton" name="showTimeSettingsBtn">
                 <property name="sizePolicy">
@@ -165,6 +134,17 @@
               </item>
               <item>
                <widget class="QDateTimeEdit" name="dateTimeEdit">
+                <property name="minimumSize">
+                 <size>
+                  <width>150</width>
+                  <height>45</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>16</pointsize>
+                 </font>
+                </property>
                 <property name="date">
                  <date>
                   <year>2026</year>
@@ -204,10 +184,10 @@
                  </time>
                 </property>
                 <property name="displayFormat">
-                 <string>yyyy-MM-dd HH:mm</string>
+                 <string>dd-MM-yyyy HH:mm</string>
                 </property>
                 <property name="calendarPopup">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -309,7 +289,7 @@
              <property name="frameShadow">
               <enum>QFrame::Shadow::Raised</enum>
              </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <layout class="QHBoxLayout" name="horizontalLayout_3">
               <item>
                <widget class="QFrame" name="jokeImageFrame">
                 <property name="maximumSize">
@@ -348,7 +328,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <pointsize>100</pointsize>
+                     <pointsize>60</pointsize>
                     </font>
                    </property>
                    <property name="text">
@@ -379,21 +359,40 @@
                </widget>
               </item>
               <item>
-               <widget class="QLabel" name="jokeLabel">
-                <property name="font">
-                 <font>
-                  <pointsize>20</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>Joke of the day</string>
-                </property>
-                <property name="textFormat">
-                 <enum>Qt::TextFormat::RichText</enum>
-                </property>
-                <property name="wordWrap">
+               <widget class="QScrollArea" name="scrollArea">
+                <property name="widgetResizable">
                  <bool>true</bool>
                 </property>
+                <widget class="QWidget" name="scrollAreaWidgetContents">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>0</y>
+                   <width>584</width>
+                   <height>274</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_3">
+                  <item>
+                   <widget class="QLabel" name="jokeLabel">
+                    <property name="font">
+                     <font>
+                      <pointsize>16</pointsize>
+                     </font>
+                    </property>
+                    <property name="text">
+                     <string>Joke of the day</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::TextFormat::RichText</enum>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
                </widget>
               </item>
              </layout>
@@ -451,7 +450,7 @@
                 <property name="minimumSize">
                  <size>
                   <width>90</width>
-                  <height>50</height>
+                  <height>35</height>
                  </size>
                 </property>
                 <property name="maximumSize">
