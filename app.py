@@ -53,10 +53,17 @@ class App(QMainWindow, Ui_MainWindow):
     self.nextJokeTimer = QTimer(self)
     self.nextJokeTimer.timeout.connect(self.nextJoke)
     self.nextJokeTimer.start(14400000)
+
+    # joke icons (emojis)
+    self.joke_icons = ['🤣', '😁', '😜', '😆', '😊', '😂', '😎', '😮', '🙃', '😃']
+    self.current_icon_index = -1
   
   def nextJoke(self) -> None:
-    # Set next joke text to label
+    # Set next joke text and icon (emoji) to labels
     self.jokeLabel.setText(self.db.getRandomJoke())
+    self.current_icon_index = (self.current_icon_index + 1) % 10
+    self.jokeIcon.setText(self.joke_icons[self.current_icon_index])
+
 
   def showTimeSettings(self) -> None:
     self.dateTimeEdit.setVisible(True)
