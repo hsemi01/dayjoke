@@ -45,6 +45,10 @@ class App(QMainWindow, Ui_MainWindow):
 
     # init database
     self.db = Database()
+
+    # joke icons (emojis)
+    self.joke_icons = ['🤣', '😁', '😜', '😆', '😊', '😂', '😎', '😮', '🙃', '😃']
+    self.current_icon_index = -1
     
     # set joke on startup
     self.nextJoke()
@@ -53,10 +57,6 @@ class App(QMainWindow, Ui_MainWindow):
     self.nextJokeTimer = QTimer(self)
     self.nextJokeTimer.timeout.connect(self.nextJoke)
     self.nextJokeTimer.start(14400000)
-
-    # joke icons (emojis)
-    self.joke_icons = ['🤣', '😁', '😜', '😆', '😊', '😂', '😎', '😮', '🙃', '😃']
-    self.current_icon_index = -1
   
   def nextJoke(self) -> None:
     # Set next joke text and icon (emoji) to labels
@@ -70,12 +70,14 @@ class App(QMainWindow, Ui_MainWindow):
     self.okBtn.setVisible(True)
     self.cancelBtn.setVisible(True)
     self.showTimeSettingsBtn.setVisible(False)
+    self.dateTimeLabel.setVisible(False)
 
   def cancelTimeSettings(self) -> None:
     self.dateTimeEdit.setVisible(False)
     self.okBtn.setVisible(False)
     self.cancelBtn.setVisible(False)
     self.showTimeSettingsBtn.setVisible(True)
+    self.dateTimeLabel.setVisible(True)
 
   def setTime(self) -> None:
     qt_datetime = self.dateTimeEdit.dateTime()
@@ -91,6 +93,7 @@ class App(QMainWindow, Ui_MainWindow):
     self.okBtn.setVisible(False)
     self.cancelBtn.setVisible(False)
     self.showTimeSettingsBtn.setVisible(True)
+    self.dateTimeLabel.setVisible(True)
 
   def mousePressEvent(self, event) -> None:
     # Count clicks (reset, if > 2 sec)
