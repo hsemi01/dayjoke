@@ -4,11 +4,12 @@
 
   $ sudo visudo
     pi ALL=(ALL) NOPASSWD: /usr/bin/timedatectl
-  Press Ctrl + O to write the changes.
-  Press Enter to confirm the filename.
-  Press Ctrl + X to exit the editor.
 
-- Run app script as sudo to unable system time settings changes
+- Update system date and time before install python requirements
+
+- Install emojis pkg:
+  sudo apt update
+  sudo apt install fonts-noto-color-emoji -y
 
 
 -----------
