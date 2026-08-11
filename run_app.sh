@@ -2,4 +2,4 @@
 
 cd ~/Documents/dayjoke
 
-~/Documents/.venv/bin/python3 main.py
+sudo ~/Documents/.venv/bin/python3 main.py
